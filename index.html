@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Govind Events Managements | Luxury Event Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: 'Poppins', sans-serif;
+      background: #0b0b0f;
+      color: #f4f4f7;
+      --gold: #d4af37;
+      --gold-soft: rgba(212,175,55,0.16);
+      --glass: rgba(15,15,22,0.72);
+      --glass-strong: rgba(255,255,255,0.08);
+      --text-soft: #d8d6d1;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(212,175,55,0.1), transparent 18%),
+                  radial-gradient(circle at 85% 20%, rgba(255,255,255,0.07), transparent 20%),
+                  linear-gradient(180deg, #0b0b0f 0%, #060608 100%);
+      background-attachment: fixed;
+      background-size: cover;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font: inherit; }
+
+    .page-wrapper { position: relative; }
+    .glass { background: var(--glass); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(22px); box-shadow: 0 20px 80px rgba(0,0,0,0.33); }
+    .shadow-glow { box-shadow: 0 0 50px rgba(212,175,55,0.16); }
+    .section-title { font-family: 'Playfair Display', serif; letter-spacing: 0.04em; }
+    .line { height: 2px; width: 92px; background: linear-gradient(90deg, rgba(212,175,55,0.9), rgba(255,255,255,0.15)); margin-top: 1rem; }
+
+    .container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    .top-nav { position: fixed; inset: 0 auto auto 0; z-index: 50; width: 100%; padding: 18px 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav-brand { font-family: 'Playfair Display', serif; letter-spacing: 0.3em; font-size: 0.9rem; text-transform: uppercase; color: var(--gold); display: inline-flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
+    .nav-brand img { height: 40px; width: auto; object-fit: contain; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1.3rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.22em; opacity: 0.86; }
+    .nav-links a { position: relative; transition: color 0.25s ease; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; width: 0; background: var(--gold); transition: width 0.25s ease; }
+    .nav-links a:hover::after { width: 100%; }
+    .menu-button { display: none; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); width: 48px; height: 48px; border-radius: 50%; align-items: center; justify-content: center; }
+
+    .hero { position: relative; min-height: 100vh; display: grid; align-items: center; padding: 100px 0 60px; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 20%, rgba(212,175,55,0.16), transparent 22%), radial-gradient(circle at 85% 10%, rgba(255,255,255,0.08), transparent 18%); pointer-events: none; }
+    .hero-bg { position: absolute; inset: 0; overflow: hidden; }
+    .hero-bg video { width: 100%; height: 100%; object-fit: cover; opacity: 0.64; }
+    .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,14,0.35), rgba(6,6,8,0.9)); }
+    .hero-content { position: relative; z-index: 2; display: grid; gap: 2rem; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.8rem 1.3rem; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem; letter-spacing: 0.32em; text-transform: uppercase; color: #f3e9d8; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3.6rem, 5vw, 5.8rem); line-height: 0.96; letter-spacing: -0.05em; margin: 0; }
+    .hero-copy { max-width: 760px; font-size: 1.05rem; line-height: 1.9; color: rgba(255,255,255,0.78); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 1rem 2rem; border: 1px solid rgba(255,255,255,0.12); transition: all 0.3s ease; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+    .btn-primary { background: rgba(212,175,55,0.14); color: #fff; box-shadow: 0 0 25px rgba(212,175,55,0.18); }
+    .btn-secondary { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.9); }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(212,175,55,0.27); }
+
+    .hero-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 2.4rem; }
+    .hero-card { position: relative; overflow: hidden; padding: 1.6rem; border-radius: 32px; border: 1px solid rgba(255,255,255,0.08); background: rgba(15,15,22,0.72); backdrop-filter: blur(18px); box-shadow: 0 30px 80px rgba(0,0,0,0.25); }
+    .hero-card::before { content: ''; position: absolute; inset: -20%; background: radial-gradient(circle at top left, rgba(212,175,55,0.12), transparent 40%); pointer-events: none; }
+    .hero-card strong { display: block; font-size: 2.4rem; color: #fff; margin-top: 0.75rem; }
+    .hero-card p { margin: 0.75rem 0 0; color: rgba(255,255,255,0.72); line-height: 1.85; }
+
+    .section { padding: 120px 0; position: relative; }
+    .section h2 { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 3vw, 4rem); margin: 0; }
+    .section p { max-width: 700px; color: rgba(255,255,255,0.72); line-height: 1.9; }
+    .section-header { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    .cards-grid { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .service-card { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid rgba(255,255,255,0.08); background: rgba(15,15,22,0.74); padding: 2rem; transition: transform 0.35s ease, border-color 0.35s ease; }
+    .service-card:hover { transform: translateY(-10px); border-color: rgba(212,175,55,0.26); }
+    .service-icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: rgba(212,175,55,0.14); color: var(--gold); margin-bottom: 1.3rem; font-size: 1.35rem; }
+    .service-card h3 { margin: 0 0 0.85rem; font-size: 1.4rem; }
+    .service-card p { margin: 0; color: rgba(255,255,255,0.7); line-height: 1.85; }
+
+    .gallery-grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .gallery-card { position: relative; min-height: 260px; overflow: hidden; border-radius: 32px; cursor: pointer; }
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .gallery-card:hover img { transform: scale(1.08); }
+    .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.6)); opacity: 0; transition: opacity 0.35s ease; display: flex; align-items: flex-end; padding: 1.5rem; }
+    .gallery-card:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span { color: #fff; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    .feature-panel { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); margin-top: 1.8rem; }
+    .feature-box { padding: 1.6rem; border-radius: 28px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
+    .feature-box p { margin: 0; color: rgba(255,255,255,0.75); }
+
+    .pricing-grid { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); }
+    .pricing-card { position: relative; overflow: hidden; border-radius: 32px; border: 1px solid rgba(255,255,255,0.1); background: rgba(15,15,22,0.8); padding: 2rem; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+    .pricing-card:hover { transform: translateY(-10px); box-shadow: 0 20px 70px rgba(212,175,55,0.18); }
+    .pricing-card.popular::before { content: 'Most Popular'; position: absolute; top: 1rem; right: 1rem; padding: 0.65rem 0.95rem; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.68rem; border-radius: 999px; background: rgba(212,175,55,0.16); color: var(--gold); }
+    .pricing-card h3 { margin: 0; font-size: 1.75rem; }
+    .pricing-card strong { display: block; margin: 1.25rem 0 1rem; font-size: 3rem; color: #fff; }
+    .pricing-card p { margin: 0; color: rgba(255,255,255,0.72); line-height: 1.8; }
+    .pricing-list { margin: 1.6rem 0 0; padding: 0; list-style: none; color: rgba(255,255,255,0.72); display: grid; gap: 0.85rem; }
+    .pricing-list li { position: relative; padding-left: 1.25rem; }
+    .pricing-list li::before { content: '•'; position: absolute; left: 0; color: var(--gold); }
+
+    .booking-grid { display: grid; gap: 2rem; grid-template-columns: 1fr 1fr; }
+    .booking-form { padding: 2rem; border-radius: 32px; background: rgba(15,15,22,0.78); border: 1px solid rgba(255,255,255,0.08); }
+    .booking-form label { display: block; position: relative; margin-bottom: 1.5rem; }
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea { width: 100%; padding: 1.2rem 1.2rem 0.8rem; border-radius: 24px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; outline: none; transition: border-color 0.25s ease, transform 0.25s ease; }
+    .booking-form input:focus,
+    .booking-form select:focus,
+    .booking-form textarea:focus { border-color: rgba(212,175,55,0.45); transform: translateY(-1px); }
+    .booking-form label span { position: absolute; top: 1.1rem; left: 1.2rem; color: rgba(255,255,255,0.6); pointer-events: none; font-size: 0.92rem; transition: transform 0.2s ease, font-size 0.2s ease; }
+    .booking-form input:not(:placeholder-shown) + span,
+    .booking-form textarea:not(:placeholder-shown) + span,
+    .booking-form select:focus + span { transform: translateY(-1.8rem); font-size: 0.78rem; color: var(--gold); }
+    .booking-form textarea { min-height: 160px; resize: vertical; }
+    .booking-form button { width: 100%; margin-top: 0.5rem; border: none; background: var(--gold); color: #111; padding: 1rem; border-radius: 999px; font-weight: 700; letter-spacing: 0.12em; transition: transform 0.25s ease; }
+    .booking-form button:hover { transform: translateY(-2px); }
+
+    .testimonial { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+    .testimonial-card { padding: 2rem; border-radius: 32px; background: rgba(15,15,22,0.78); border: 1px solid rgba(255,255,255,0.08); }
+    .testimonial-card p { margin: 0; font-size: 1.05rem; line-height: 1.95; color: rgba(255,255,255,0.85); }
+    .testimonial-meta { margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .testimonial-meta strong { font-size: 1.1rem; }
+    .testimonial-meta span { color: rgba(255,255,255,0.6); letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.8rem; }
+
+    .counters { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); }
+    .counter-card { padding: 2rem; border-radius: 28px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.05); text-align: center; }
+    .counter-card strong { display: block; font-size: 2.8rem; margin-bottom: 0.7rem; color: #fff; }
+    .counter-card span { color: rgba(255,255,255,0.75); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.82rem; }
+
+    .footer { padding: 3rem 0 2rem; color: rgba(255,255,255,0.7); }
+    .footer-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .footer-grid h3 { margin: 0 0 1rem; font-size: 1.4rem; }
+    .socials { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+    .social { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+    .footer-line { height: 1px; width: 100%; background: rgba(255,255,255,0.08); margin: 2rem 0; }
+    .footer-bottom { text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.55); }
+
+    .floating-dot { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: rgba(212,175,55,0.18); filter: blur(6px); animation: float 14s ease-in-out infinite alternate; }
+    .floating-dot:nth-child(2) { width: 18px; height: 18px; top: 28%; left: 12%; animation-duration: 12s; }
+    .floating-dot:nth-child(3) { width: 28px; height: 28px; top: 60%; left: 76%; animation-duration: 16s; }
+    .floating-dot:nth-child(4) { width: 14px; height: 14px; top: 11%; left: 80%; animation-duration: 10s; }
+    .floating-dot:nth-child(5) { width: 22px; height: 22px; top: 77%; left: 22%; animation-duration: 18s; }
+
+    @keyframes float { 0% { transform: translateY(0) scale(1); } 50% { transform: translateY(-18px) scale(1.08); } 100% { transform: translateY(10px) scale(0.98); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    section, .hero-content, .service-card, .gallery-card, .pricing-card, .booking-form, .testimonial-card, .counter-card { opacity: 0; transform: translateY(24px); animation: fadeInUp 1s ease forwards; }
+    .section:nth-of-type(1) { animation-delay: 0.1s; }
+    .service-card:nth-of-type(1) { animation-delay: 0.15s; }
+    .service-card:nth-of-type(2) { animation-delay: 0.18s; }
+    .service-card:nth-of-type(3) { animation-delay: 0.21s; }
+    .service-card:nth-of-type(4) { animation-delay: 0.24s; }
+    .service-card:nth-of-type(5) { animation-delay: 0.27s; }
+    .service-card:nth-of-type(6) { animation-delay: 0.3s; }
+    .gallery-card:nth-of-type(1) { animation-delay: 0.16s; }
+    .gallery-card:nth-of-type(2) { animation-delay: 0.18s; }
+    .gallery-card:nth-of-type(3) { animation-delay: 0.2s; }
+    .gallery-card:nth-of-type(4) { animation-delay: 0.22s; }
+    .gallery-card:nth-of-type(5) { animation-delay: 0.24s; }
+    .gallery-card:nth-of-type(6) { animation-delay: 0.26s; }
+    .pricing-card:nth-of-type(1) { animation-delay: 0.16s; }
+    .pricing-card:nth-of-type(2) { animation-delay: 0.18s; }
+    .pricing-card:nth-of-type(3) { animation-delay: 0.2s; }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .menu-button { display: flex; }
+      .hero { padding-top: 150px; }
+      .top-nav { padding: 12px 0; }
+    }
+    @media (max-width: 720px) {
+      .hero { padding-top: 140px; }
+      .hero-actions, .hero-cards, .gallery-grid, .pricing-grid, .booking-grid, .testimonial, .counters, .footer-grid { grid-template-columns: 1fr; }
+      .nav-inner { flex-wrap: wrap; gap: 1rem; }
+      .hero-title { font-size: 3.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="top-nav container">
+      <div class="nav-inner">
+        <a href="#home" class="nav-brand"><img src="LOGO.png" alt="Govind Events Managements Logo" /> Govind Events</a>
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#booking">Contact</a>
+        </div>
+        <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+
+    <main class="hero container" id="home">
+      <div class="hero-bg">
+        <video autoplay muted loop playsinline src="https://cdn.coverr.co/videos/coverr-couple-dancing-in-a-hall-7192/1080p.mp4"></video>
+      </div>
+      <div class="hero-content">
+        <span class="eyebrow">Govind Events Managements · Cinematic Luxury Experiences</span>
+        <h1 class="hero-title">Turning Moments Into Memories</h1>
+        <p class="hero-copy">Luxury weddings, birthdays, corporate events & unforgettable celebrations crafted with premium glassmorphism design, cinematic motion, and immersive storytelling.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Book Event</a>
+          <a href="#gallery" class="btn btn-secondary">View Gallery</a>
+        </div>
+        <div class="hero-cards">
+          <div class="hero-card">
+            <span>Guests</span>
+            <strong>500+</strong>
+            <p>Exclusive events delivered with premium service, bespoke details and unforgettable atmosphere.</p>
+          </div>
+          <div class="hero-card">
+            <span>Weddings</span>
+            <strong>300+</strong>
+            <p>Elegant ceremony production, cinematic lighting and luxury floral storytelling for each celebration.</p>
+          </div>
+        </div>
+      </div>
+      <div class="floating-dot" style="top:20%;left:12%;"></div>
+      <div class="floating-dot" style="top:38%;left:85%;width:24px;height:24px;"></div>
+      <div class="floating-dot" style="top:66%;left:19%;width:18px;height:18px;"></div>
+      <div class="floating-dot" style="top:32%;left:48%;width:26px;height:26px;"></div>
+    </main>
+
+    <section class="section container" id="services">
+      <div class="section-header">
+        <div>
+          <p style="text-transform: uppercase; letter-spacing:0.28em; color: var(--gold); font-size:0.9rem;">Services</p>
+          <h2>Luxury event experiences with cinematic depth</h2>
+        </div>
+        <p>Explore premium glass cards that tilt, glow, and move to reflect a high-end event brand with unforgettable UX and motion.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="service-card"><div class="service-icon">♥</div><h3>Wedding Events</h3><p>Bespoke ceremonies, elevated decor, and editorial storytelling for unforgettable celebrations.</p></article>
+        <article class="service-card"><div class="service-icon">🎂</div><h3>Birthday Parties</h3><p>Deluxe birthday experiences with theatrical ambience, luxe styling and memorable guest activations.</p></article>
+        <article class="service-card"><div class="service-icon">💼</div><h3>Corporate Events</h3><p>Executive gala dinners, brand launches, and immersive business gatherings with premium production.</p></article>
+        <article class="service-card"><div class="service-icon">📷</div><h3>Photography & Videography</h3><p>Cinematic coverage, editorial portraiture and motion-rich event films for every moment.</p></article>
+        <article class="service-card"><div class="service-icon">🎧</div><h3>DJ & Sound</h3><p>Curated sound design, live DJs, and luminous stage lighting for high-energy celebrations.</p></article>
+        <article class="service-card"><div class="service-icon">✨</div><h3>Decoration</h3><p>Luxury floral artistry, sculptural tablescapes and atmospheric set design tailored to your vision.</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="gallery">
+      <div class="section-header">
+        <p style="text-transform: uppercase; letter-spacing:0.28em; color: var(--gold); font-size:0.9rem;">Gallery</p>
+        <h2>Cinematic event imagery in motion</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card"><img src="https://images.unsplash.com/photo-1512303452025-e115ae703007?auto=format&fit=crop&w=900&q=80" alt="Event gallery"><div class="gallery-overlay"><span>Weddings</span></div></div>
+        <div class="gallery-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Corporate event"><div class="gallery-overlay"><span>Corporate</span></div></div>
+        <div class="gallery-card"><img src="https://images.unsplash.com/photo-1527062727100-7d1a4c5fa8ac?auto=format&fit=crop&w=900&q=80" alt="Luxury party"><div class="gallery-overlay"><span>Parties</span></div></div>
+        <div class="gallery-card"><img src="https://images.unsplash.com/photo-1519675921576-1d4b521be9e3?auto=format&fit=crop&w=900&q=80" alt="Intimate ceremony"><div class="gallery-overlay"><span>Weddings</span></div></div>
+        <div class="gallery-card"><img src="https://images.unsplash.com/photo-1527549993586-dff825b37782?auto=format&fit=crop&w=900&q=80" alt="Executive event"><div class="gallery-overlay"><span>Corporate</span></div></div>
+        <div class="gallery-card"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80" alt="Starlit soirée"><div class="gallery-overlay"><span>Parties</span></div></div>
+      </div>
+    </section>
+
+    <section class="section container" id="qr">
+      <div class="section-header">
+        <div>
+          <p style="text-transform: uppercase; letter-spacing:0.28em; color: var(--gold); font-size:0.9rem;">QR Photo Delivery</p>
+          <h2>Guests scan. Memories upload instantly.</h2>
+        </div>
+        <p>Showcase a futuristic guest feature where photos upload automatically to a cloud album using QR capture and elegant mobile preview.</p>
+      </div>
+      <div class="feature-panel">
+        <div class="feature-box"><strong>Instant Uploads</strong><p>Guests scan and photos arrive in real time in a beautifully curated album.</p></div>
+        <div class="feature-box"><strong>Live Access</strong><p>Private cloud gallery access for guests and families with easy sharing.</p></div>
+        <div class="feature-box"><strong>Contactless Ease</strong><p>Modern QR delivery designed for premium events and flawless guest engagement.</p></div>
+      </div>
+    </section>
+
+    <section class="section container" id="pricing">
+      <div class="section-header">
+        <div>
+          <p style="text-transform: uppercase; letter-spacing:0.28em; color: var(--gold); font-size:0.9rem;">Pricing</p>
+          <h2>Select the package that fits your luxury vision</h2>
+        </div>
+        <p>Choose from crafted Silver, Gold or Platinum packages with elevated styling, premium production and concierge service.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="pricing-card"><h3>Silver</h3><strong>$7,500</strong><p>Ideal for intimate ceremonies with refined coordination and elegant styling.</p><ul class="pricing-list"><li>Luxury venue curation</li><li>Premium decor</li><li>Dedicated planner</li></ul><a class="btn btn-primary" href="#booking">Book Silver</a></article>
+        <article class="pricing-card popular"><h3>Gold</h3><strong>$13,500</strong><p>Balanced luxury for weddings, receptions and signature gala experiences.</p><ul class="pricing-list"><li>Custom lighting design</li><li>DJ & sound</li><li>Photography suite</li></ul><a class="btn btn-primary" href="#booking">Book Gold</a></article>
+        <article class="pricing-card"><h3>Platinum</h3><strong>$22,000</strong><p>The ultimate full-service luxury experience with concierge extras and premium production.</p><ul class="pricing-list"><li>VIP guest care</li><li>Live entertainment</li><li>Luxury branding</li></ul><a class="btn btn-primary" href="#booking">Book Platinum</a></article>
+      </div>
+    </section>
+
+    <section class="section container" id="booking">
+      <div class="section-header">
+        <div>
+          <p style="text-transform: uppercase; letter-spacing:0.28em; color: var(--gold); font-size:0.9rem;">Booking</p>
+          <h2>Reserve your luxury event consultation</h2>
+        </div>
+        <p>Schedule your premium planning call with a modern floating form experience and instant WhatsApp booking connection.</p>
+      </div>
+      <div class="booking-grid">
+        <div class="feature-box"><strong>Fast response</strong><p>Our concierge team responds quickly with tailored proposals and planning details.</p></div>
+        <form id="bookingForm" class="booking-form">
+          <label><input id="nameInput" name="name" type="text" placeholder=" " required /><span>Name</span></label>
+          <label><input id="phoneInput" name="phone" type="tel" placeholder=" " required /><span>Phone</span></label>
+          <label><select id="eventTypeInput" name="eventType" required><option value="">Select event type</option><option>Wedding</option><option>Birthday</option><option>Corporate</option><option>Launch</option><option>Anniversary</option></select><span>Event Type</span></label>
+          <label><input id="dateInput" name="date" type="date" placeholder=" " required /><span>Date</span></label>
+          <label><input id="budgetInput" name="budget" type="text" placeholder=" " required /><span>Budget</span></label>
+          <label><textarea id="messageInput" name="message" placeholder=" " required></textarea><span>Message</span></label>
+          <button type="submit">WhatsApp Booking</button>
+          <p id="bookingStatus" style="margin-top: 1rem; color: var(--gold);"></p>
+        </form>
+      </div>
+    </section>
+
+
+    <section class="section container" id="testimonials">
+      <div class="section-header">
+        <div>
+          <p style="text-transform: uppercase; letter-spacing:0.28em; color: var(--gold); font-size:0.9rem;">Testimonials</p>
+          <h2>What our clients say about Aura Events</h2>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-card"><p>“Aura Events transformed our celebration into a cinematic fairytale. Every detail felt handcrafted and unforgettable.”</p><div class="testimonial-meta"><strong>Isabella Moon</strong><span>Wedding Client</span></div></div>
+        <div class="testimonial-card"><p>“The ambience was flawless, the music immersive, and the guest experience felt like a luxury premiere.”</p><div class="testimonial-meta"><strong>Mason Clarke</strong><span>Corporate Director</span></div></div>
+        <div class="testimonial-card"><p>“A perfect fusion of design, motion and service. Our launch event felt both elegant and boldly futuristic.”</p><div class="testimonial-meta"><strong>Ariana Cole</strong><span>Brand Manager</span></div></div>
+      </div>
+    </section>
+
+    <section class="section container" id="stats">
+      <div class="section-header">
+        <div>
+          <p style="text-transform: uppercase; letter-spacing:0.28em; color: var(--gold); font-size:0.9rem;">Statistics</p>
+          <h2>Live counters that prove premium performance</h2>
+        </div>
+      </div>
+      <div class="counters">
+      <div class="counter-card"><strong data-key="eventsCompleted" data-target="628">0</strong><span>Events Crafted</span></div>
+      <div class="counter-card"><strong data-key="photosDelivered" data-target="18420">0</strong><span>Photos Delivered</span></div>
+      <div class="counter-card"><strong data-key="cloudAlbums" data-target="324">0</strong><span>Cloud Albums</span></div>
+      <div class="counter-card"><strong data-key="premiumClients" data-target="98">0</strong><span>Premium Clients</span></div>
+      </div>
+    </section>
+
+    <footer class="footer container">
+      <div class="footer-grid">
+        <div><h3>Aura Events</h3><p>A luxury event management studio creating cinematic weddings, corporate experiences, and bespoke celebrations for discerning clients.</p></div>
+        <div><h3>Contact</h3><p>12 Celestial Avenue, London</p><p>+44 20 7946 0730</p><p>hello@auraevents.com</p></div>
+        <div><h3>Follow</h3><div class="socials"><a class="social" href="#">IG</a><a class="social" href="#">FB</a><a class="social" href="#">LN</a></div></div>
+      </div>
+      <div class="footer-line"></div>
+      <div class="footer-bottom">© 2026 Aura Events. Crafted for unforgettable luxury.</div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, push, set, serverTimestamp, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAInvsyP-a9SYZtUngnyr1Kwcz0KAz0TUc",
+      authDomain: "govindeventsmanagements.firebaseapp.com",
+      databaseURL: "https://govindeventsmanagements-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "govindeventsmanagements",
+      storageBucket: "govindeventsmanagements.firebasestorage.app",
+      messagingSenderId: "213080181690",
+      appId: "1:213080181690:web:6c673db533ca44d77b6b83",
+      measurementId: "G-VLGLG64N6Y"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+    const statsRef = ref(database, 'stats');
+
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    let open = false;
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingStatus = document.getElementById('bookingStatus');
+    const counterElements = document.querySelectorAll('[data-key]');
+    const speed = 160;
+
+    const animateCounters = () => {
+      counterElements.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText.replace(/,/g, '');
+        const increment = Math.ceil(target / speed);
+        if (count < target) {
+          counter.innerText = (count + increment).toLocaleString();
+          setTimeout(animateCounters, 30);
+        } else {
+          counter.innerText = target.toLocaleString();
+        }
+      });
+    };
+
+    onValue(statsRef, (snapshot) => {
+      const stats = snapshot.val() || {};
+      counterElements.forEach(counter => {
+        const key = counter.getAttribute('data-key');
+        const value = stats[key];
+        if (typeof value === 'number') {
+          counter.setAttribute('data-target', value);
+        }
+      });
+      animateCounters();
+    });
+
+    menuButton.addEventListener('click', () => {
+      open = !open;
+      navLinks.style.display = open ? 'flex' : 'none';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.background = 'rgba(11,11,15,0.95)';
+      navLinks.style.padding = open ? '1rem 1rem 1.2rem' : '0';
+      navLinks.style.borderRadius = open ? '24px' : '0';
+      navLinks.style.position = open ? 'absolute' : 'static';
+      navLinks.style.top = open ? '72px' : 'auto';
+      navLinks.style.right = open ? '18px' : 'auto';
+      navLinks.style.width = open ? 'calc(100% - 36px)' : 'auto';
+    });
+
+    bookingForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      bookingStatus.textContent = 'Sending booking request…';
+
+      const bookingData = {
+        name: document.getElementById('nameInput').value.trim(),
+        phone: document.getElementById('phoneInput').value.trim(),
+        eventType: document.getElementById('eventTypeInput').value,
+        date: document.getElementById('dateInput').value,
+        budget: document.getElementById('budgetInput').value.trim(),
+        message: document.getElementById('messageInput').value.trim(),
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        const bookingsRef = ref(database, 'bookings');
+        const newBookingRef = push(bookingsRef);
+        await set(newBookingRef, bookingData);
+        bookingStatus.textContent = 'Booking request sent successfully. We will contact you soon.';
+        bookingForm.reset();
+      } catch (error) {
+        console.error('Firebase booking error:', error);
+        bookingStatus.textContent = 'Unable to send booking request. Please try again later.';
+      }
+    });
+
+    const counters = document.querySelectorAll('[data-target]');
+    const animateBooking = () => {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText.replace(/,/g, '');
+        const increment = Math.ceil(target / speed);
+        if (count < target) {
+          counter.innerText = (count + increment).toLocaleString();
+        } else {
+          counter.innerText = target.toLocaleString();
+        }
+      });
+    };
+
+    window.addEventListener('load', animateBooking);
+  </script>
+</body>
+</html>
